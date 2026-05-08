@@ -62,7 +62,7 @@ export default function AdminDepartments() {
   }
 
   async function deleteDepartment(id) {
-    if (!confirm('Are you sure? This will affect related subjects and students.')) return;
+    if (!window.confirm('Are you sure? This will affect related subjects and students.')) return;
 
     const { error } = await supabase
       .from('departments')

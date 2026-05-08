@@ -32,10 +32,6 @@ export default function Analytics() {
   const [chartData, setChartData] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadData();
-  }, [profile]);
-
   async function loadData() {
     if (!profile) return;
 
@@ -88,6 +84,10 @@ export default function Analytics() {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    loadData();
+  }, [profile]);
 
   const gridColor = darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)';
   const textColor = darkMode ? '#94a3b8' : '#64748b';

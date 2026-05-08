@@ -15,10 +15,6 @@ export default function AdminStudents() {
   const [studentGrades, setStudentGrades] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadData();
-  }, []);
-
   async function loadData() {
     const [studRes, deptRes] = await Promise.all([
       supabase.from('profiles').select('*, departments(name)').eq('role', 'student').order('full_name'),
@@ -29,6 +25,10 @@ export default function AdminStudents() {
     if (deptRes.data) setDepartments(deptRes.data);
     setLoading(false);
   }
+
+  useEffect(() => {
+    loadData();
+  }, []);
 
   async function viewStudent(student) {
     setSelectedStudent(student);

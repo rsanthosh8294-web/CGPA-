@@ -15,10 +15,6 @@ export default function Reports() {
   const [generating, setGenerating] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadData();
-  }, [profile]);
-
   async function loadData() {
     if (!profile) return;
 
@@ -67,6 +63,10 @@ export default function Reports() {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    loadData();
+  }, [profile]);
 
   const currentCGPA = calculateCGPAFromGPAs(semesterData);
   const totalCredits = semesterData.reduce((a, s) => a + s.totalCredits, 0);

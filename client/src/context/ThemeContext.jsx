@@ -4,19 +4,20 @@ const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
   const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem('cgpa-theme');
-    if (saved !== null) return saved === 'dark';
+    const saved = window.localStorage.getItem('darkMode');
+    if (saved !== null) {
+      return JSON.parse(saved);
+    }
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
 
   useEffect(() => {
+    window.localStorage.setItem('darkMode', JSON.stringify(darkMode));
     const root = document.documentElement;
     if (darkMode) {
       root.classList.add('dark');
-      localStorage.setItem('cgpa-theme', 'dark');
     } else {
       root.classList.remove('dark');
-      localStorage.setItem('cgpa-theme', 'light');
     }
   }, [darkMode]);
 

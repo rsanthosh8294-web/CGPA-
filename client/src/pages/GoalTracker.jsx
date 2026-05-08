@@ -14,10 +14,6 @@ export default function GoalTracker() {
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadData();
-  }, [profile]);
-
   async function loadData() {
     if (!profile) return;
 
@@ -70,6 +66,10 @@ export default function GoalTracker() {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    loadData();
+  }, [profile]);
 
   const currentCGPA = calculateCGPAFromGPAs(semesterData);
   const totalCompletedCredits = semesterData.reduce((acc, s) => acc + s.totalCredits, 0);

@@ -21,17 +21,6 @@ export default function Dashboard() {
   const [goalCGPA, setGoalCGPA] = useState('');
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (profile) {
-      loadData();
-    } else if (!user) {
-      // Guest mode
-      setSemesterData(MOCK_SEMESTER_DATA);
-      setGoalCGPA(9.0);
-      setLoading(false);
-    }
-  }, [profile, user]);
-
   async function loadData() {
     try {
       const { data: grades } = await supabase
@@ -89,6 +78,21 @@ export default function Dashboard() {
       setLoading(false);
     }
   }
+
+  function initGuest() {
+    setSemesterData(MOCK_SEMESTER_DATA);
+    setGoalCGPA(9.0);
+    setLoading(false);
+  }
+
+  useEffect(() => {
+    if (profile) {
+      loadData();
+    } else if (!user) {
+      // Guest mode
+      initGuest();
+    }
+  }, [profile, user]);
 
   const currentCGPA = calculateCGPAFromGPAs(semesterData);
   const latestGPA = semesterData.length > 0 ? semesterData[semesterData.length - 1].gpa : 0;

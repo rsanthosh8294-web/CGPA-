@@ -13,10 +13,6 @@ export default function AdminDashboard() {
   const [recentStudents, setRecentStudents] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadStats();
-  }, []);
-
   async function loadStats() {
     try {
       const [deptRes, subRes, studentRes, adminRes] = await Promise.all([
@@ -48,6 +44,10 @@ export default function AdminDashboard() {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    loadStats();
+  }, []);
 
   if (loading) {
     return (

@@ -71,7 +71,7 @@ export default function AdminSubjects() {
   }
 
   async function deleteSubject(id) {
-    if (!confirm('Delete this subject?')) return;
+    if (!window.confirm('Delete this subject?')) return;
     const { error } = await supabase.from('subjects').delete().eq('id', id);
     if (error) {
       setError(error.message);
